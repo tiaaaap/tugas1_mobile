@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tugas1_mobile/ui/screen/beranda.dart';
 import 'package:tugas1_mobile/ui/screen/wishlist.dart';
 import 'package:tugas1_mobile/ui/screen/user.dart';
+import 'package:tugas1_mobile/ui/screen/search.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -14,7 +15,8 @@ class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = [
-    const BerandaScreen(),
+    BerandaScreen(),
+    const SearchScreen(),
     const WishlistScreen(),
     const UserScreen(),
   ];
@@ -39,6 +41,7 @@ class _MainScreenState extends State<MainScreen> {
         onTap: (i) => setState(() => _selectedIndex = i),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite),
             label: 'Wishlist',
