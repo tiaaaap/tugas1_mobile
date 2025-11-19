@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:tugas1_mobile/ui/screen/user.dart';
-import 'package:tugas1_mobile/ui/screen/wishlist.dart';
 import 'package:tugas1_mobile/ui/screen/beranda.dart';
+import 'package:tugas1_mobile/ui/screen/wishlist.dart';
+import 'package:tugas1_mobile/ui/screen/user.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -12,34 +12,40 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 0;
-  static const TextStyle optionStyle = TextStyle(fontSize: 30, fontWeight: FontWeight.bold,);
-  static const List _screens = [
-    beranda(),
-    wishlist(),
-    user(),
 
+  final List<Widget> _screens = [
+    const BerandaScreen(),
+    const WishlistScreen(),
+    const UserScreen(),
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screens.elementAt(_selectedIndex),bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home', backgroundColor: Colors.pinkAccent,),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'WishList', backgroundColor: Colors.pinkAccent,),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'User', backgroundColor: Colors.pinkAccent,),
+      backgroundColor: const Color(0xFF0A0F1F),
+
+      // Keep state for each tab
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _screens,
+      ),
+
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: const Color(0xFF11182C),
+        selectedItemColor: const Color(0xFF3D7BFF),
+        unselectedItemColor: Colors.white54,
+        currentIndex: _selectedIndex,
+        onTap: (i) => setState(() => _selectedIndex = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.favorite),
+            label: 'Wishlist',
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'User'),
         ],
-      currentIndex: _selectedIndex,
-      selectedItemColor: Colors.pink,
-      onTap: _onItemTapped,
-    ),
+      ),
     );
   }
 }

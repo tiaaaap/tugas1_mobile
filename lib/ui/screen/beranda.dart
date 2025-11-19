@@ -1,73 +1,72 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:tugas1_mobile/ui/widget/comedy.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:tugas1_mobile/ui/widget/comedy.dart';
 import 'package:tugas1_mobile/ui/widget/romance.dart';
 
-class beranda extends StatefulWidget {
-  const beranda({super.key});
+class BerandaScreen extends StatefulWidget {
+  const BerandaScreen({super.key});
 
   @override
-  State<beranda> createState() => _beranda();
+  State<BerandaScreen> createState() => _BerandaState();
 }
 
-class _beranda extends State<beranda> {
+class _BerandaState extends State<BerandaScreen> {
+  // PLAYING - poster film Marvel
+  final List<String> playingImages = [
+    "assets/images/beranda/image-1.jpg", // Avengers Endgame
+    "assets/images/beranda/spiderman.jpg", // Spider-Man: No Way Home
+    "assets/images/beranda/blackpanther.jpg", // Black Panther
+    "assets/images/beranda/drStrange.jpg", // Doctor Strange
+  ];
+
   @override
   Widget build(BuildContext context) {
-        List<Container> _cards = [
-          Container(
-            alignment: Alignment.center,
-            width: 500,
-            height: double.maxFinite,
-            child: Image (
-              image: CachedNetworkImageProvider(
-                  'https://m.media-amazon.com/images/I/51kO0GWyCIL._AC_UF894,1000_QL80_.jpg'),
-            ),
-          ),
-          Container(
-            alignment: Alignment.center,
-            child: Image (
-              image: CachedNetworkImageProvider(
-                  'https://images.moviesanywhere.com/351b7c20e7a9c915e9750571bde15c78/3e27587f-f528-4e37-82d4-48a46a23e210.jpg'),
-            ),
-          ),
-          Container(
-            alignment: Alignment.center,
-            child: Image (
-              image: CachedNetworkImageProvider(
-                  'https://m.media-amazon.com/images/M/MV5BZDhhYzIxMDEtZmNlMi00YjBiLTg5OGYtMDRkMjRkYjA3OTRhXkEyXkFqcGc@._V1_.jpg'),
-            ),
-          )
-        ];
     return SafeArea(
-    child: SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            height: 60,
-            padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-            color: Colors.pink,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text('Playing',style: TextStyle(fontSize: 45, fontWeight: FontWeight.bold, color: Colors.white,)),
-              ],
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // HEADER
+            Container(
+              height: 60,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              color: const Color.fromARGB(255, 20, 20, 20),
+              child: const Center(
+                child: Text(
+                  'Playing',
+                  style: TextStyle(
+                    fontSize: 45,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
             ),
-          ),
-          Container(height: 350, color: Colors.pink[100], child: CardSwiper(cardBuilder:
-              (context, index, horizontalOffsetPercentage, VerticalOffsetPersentage) => _cards[index],
-              cardsCount:
-              _cards.length),),
-          ComedyList(),
-          RomanceList(),
 
-        ],
+            // CARD SWIPER
+            Container(
+              height: 350,
+              color: const Color.fromARGB(255, 24, 24, 24),
+              child: CardSwiper(
+                cardBuilder: (context, index, hOffset, vOffset) {
+                  return Image.asset(
+                    playingImages[index],
+                    fit: BoxFit.cover,
+                  );
+                },
+                cardsCount: playingImages.length,
+              ),
+            ),
+
+            // LIST KOMEDI
+            const ComedyList(),
+
+            // LIST ROMANCE
+            const RomanceList(),
+          ],
+        ),
       ),
-      )
     );
   }
 }

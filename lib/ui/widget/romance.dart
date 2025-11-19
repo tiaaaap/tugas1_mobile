@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
@@ -11,10 +10,9 @@ class RomanceList extends StatefulWidget {
 
 class _RomanceListState extends State<RomanceList> {
   List<String> images = [
-    'https://resizing.flixster.com/FistcMrhfiuR9CUul2neTbQrqdw=/fit-in/705x460/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p27270429_v_h9_ab.jpg',
-    'https://m.media-amazon.com/images/M/MV5BNDMwNjAzNzYwOF5BMl5BanBnXkFtZTcwMDY5NzcyMw@@._V1_.jpg',
-    'https://image.tmdb.org/t/p/original/eBqxmEgzZ1EJiWfsRjM6zkCIYsE.jpg',
-    'https://www.vintagemovieposters.co.uk/wp-content/uploads/2020/09/IMG_9546-scaled.jpeg',
+    "assets/images/romance/easya.jpg",
+    "assets/images/romance/lalaland.jpeg",
+    "assets/images/romance/twilight.jpg"
   ];
 
   @override
@@ -24,7 +22,7 @@ class _RomanceListState extends State<RomanceList> {
         Container(
           height: 50,
           padding: EdgeInsetsGeometry.symmetric(horizontal: 10),
-          color: Colors.pinkAccent,
+          color: const Color(0xFF1F2937),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -53,7 +51,7 @@ class _RomanceListState extends State<RomanceList> {
           margin: EdgeInsets.all(5),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            image: DecorationImage(image: NetworkImage(item),fit: BoxFit.cover,
+            image: DecorationImage(image: AssetImage(item),fit: BoxFit.cover,
             ),
           ),
         ),
